@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FF6B6B">
+    <meta name="description" content="Lumière - Platform pemesanan makanan online yang mudah dan cepat">
+    <title>Lumière</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="manifest" href="#" id="manifest-placeholder">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #FFD93D;
+            --bg-white: #FFFFFF;
+            --bg-light: #F4F4F4;
+            --text-dark: #3A3A3A;
+        }
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: var(--bg-light);
+            color: var(--text-dark);
+            padding-bottom: 80px;
+            overflow-x: hidden;
+        }
+        
+        body.dark-mode {
+            background: #1a1a1a;
+            color: #f4f4f4;
+        }
+        
+        body.dark-mode .card {
+            background: #2a2a2a;
+            color: #f4f4f4;
+        }
+        
+        body.dark-mode .navbar,
+        body.dark-mode .bottom-nav {
+            background: #2a2a2a !important;
+        }
+        
+        .navbar {
+            background: var(--bg-white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .navbar-brand {
+            color: var(--primary) !important;
+            font-weight: 700;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .navbar-brand svg {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from {
+                filter: drop-shadow(0 0 5px rgba(255, 107, 107, 0.5));
+            }
+            to {
+                filter: drop-shadow(0 0 15px rgba(255, 217, 61, 0.8));
+            }
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            border: none;
+            border-radius: 12px;
+            padding: 10px 24px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+        }
+        
+        .card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            overflow: hidden;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        
+        .card-img-top {
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-white);
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 10px 0;
+        }
+        
+        .bottom-nav .nav-item {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .bottom-nav .nav-link {
+            color: var(--text-dark);
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.75rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .bottom-nav .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            transition: width 0.3s;
+            border-radius: 0 0 3px 3px;
+        }
+        
+        .bottom-nav .nav-link.active::before {
+            width: 60%;
+        }
+        
+        .bottom-nav .nav-link.active {
+            color: var(--primary);
+        }
+        
+        .bottom-nav .nav-link:hover {
+            background: rgba(255, 107, 107, 0.05);
+            border-radius: 12px;
+        }
+        
+        .bottom-nav .nav-link i {
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+        }
+        
+        .search-box {
+            position: relative;
+            margin: 20px 0;
+        }
+        
+        .search-box input {
+            border-radius: 12px;
+            padding: 12px 45px 12px 20px;
+            border: 2px solid var(--bg-light);
+            width: 100%;
+        }
+        
+        .search-box i {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-dark);
+        }
+        
+        .badge-rating {
+            background: var(--secondary);
+            color: var(--text-dark);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid var(--primary);
+            object-fit: cover;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .profile-upload {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .profile-upload .camera-icon {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 3px solid white;
+        }
+        
+        .page {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .badge-cart {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .filter-chip {
+            display: inline-block;
+            padding: 8px 16px;
+            background: white;
+            border: 2px solid var(--bg-light);
+            border-radius: 20px;
+            margin: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .filter-chip:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .filter-chip.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+        
+        .order-status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+        }
+        
+        .order-status .step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+        
+        .order-status .step::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            width: 100%;
+            height: 2px;
+            background: var(--bg-light);
+            z-index: -1;
+        }
+        
+        .order-status .step:last-child::after {
+            display: none;
+        }
+        
+        .order-status .step.completed .icon {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .order-status .step .icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-light);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+        
+        .loyalty-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 24px;
+            border-radius: 16px;
+            margin: 20px 0;
+        }
+        
+        .modal-content {
+            border-radius: 16px;
+        }
+        
+        .payment-option {
+            border: 2px solid var(--bg-light);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .payment-option:hover,
+        .payment-option.selected {
+            border-color: var(--primary);
+            background: rgba(255, 107, 107, 0.05);
+        }
+        
+        .customization-option {
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <span class="navbar-brand">
+                <svg width="32" height="32" viewBox="0 0 32 32" style="vertical-align: middle; margin-right: 8px;">
+                    <circle cx="16" cy="16" r="14" fill="#FF6B6B"/>
+                    <circle cx="16" cy="16" r="10" fill="#FFD93D" opacity="0.8"/>
+                    <circle cx="16" cy="16" r="6" fill="#FFFFFF"/>
+                    <path d="M16 8 L18 14 L24 14 L19 18 L21 24 L16 20 L11 24 L13 18 L8 14 L14 14 Z" fill="#FF6B6B"/>
+                </svg>
+                Lumière
+            </span>
+            <div class="d-flex align-items-center">
+                <button class="btn btn-link position-relative me-2" onclick="showPage('cart')">
+                    <i class="bi bi-cart3" style="font-size: 1.5rem; color: var(--text-dark);"></i>
+                    <span class="badge-cart" id="cart-count">0</span>
+                </button>
+                <button class="btn btn-link" onclick="toggleDarkMode()">
+                    <i class="bi bi-moon-fill" id="theme-icon" style="font-size: 1.3rem; color: var(--text-dark);"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <div class="container mt-4">
+            <div class="search-box">
+                <input type="text" class="form-control" placeholder="Cari restoran atau menu..." id="searchInput">
+                <i class="bi bi-search"></i>
+            </div>
+            
+            <!-- Promo Banner -->
+            <div class="card mb-4" style="background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; position: relative; overflow: hidden;">
+                <div class="card-body" style="position: relative; z-index: 2;">
+                    <div class="d-flex align-items-center">
+                        <div style="font-size: 3rem; margin-right: 15px;">🎉</div>
+                        <div>
+                            <h5 class="mb-1">Promo Spesial Hari Ini!</h5>
+                            <p class="mb-0">Diskon 50% untuk pesanan pertama Anda</p>
+                        </div>
+                    </div>
+                </div>
+                <div style="position: absolute; right: -20px; bottom: -20px; font-size: 8rem; opacity: 0.1;">🍔</div>
+            </div>
+            
+            <!-- Filter Chips -->
+            <div class="mb-3">
+                <span class="filter-chip active" onclick="filterCategory(this, 'all')">Semua</span>
+                <span class="filter-chip" onclick="filterCategory(this, 'italian')">Italia</span>
+                <span class="filter-chip" onclick="filterCategory(this, 'indonesian')">Indonesia</span>
+                <span class="filter-chip" onclick="filterCategory(this, 'japanese')">Jepang</span>
+                <span class="filter-chip" onclick="filterCategory(this, 'fast-food')">Fast Food</span>
+            </div>
+            
+            <!-- Restaurant Cards -->
+            <h6 class="fw-bold mt-4 mb-3">Restoran Populer</h6>
+            <div class="row g-3" id="restaurantList">
+                <!-- Restaurant cards will be generated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Page -->
+    <div id="search" class="page">
+        <div class="container mt-4">
+            <h5 class="fw-bold mb-4">Pencarian & Filter</h5>
+            
+            <div class="mb-3">
+                <label class="form-label">Jenis Masakan</label>
+                <select class="form-select" id="cuisineFilter">
+                    <option value="">Semua</option>
+                    <option value="italian">Italia</option>
+                    <option value="indonesian">Indonesia</option>
+                    <option value="japanese">Jepang</option>
+                    <option value="fast-food">Fast Food</option>
+                </select>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Rentang Harga</label>
+                <select class="form-select" id="priceFilter">
+                    <option value="">Semua</option>
+                    <option value="low">Rp 0 - Rp 50.000</option>
+                    <option value="medium">Rp 50.000 - Rp 100.000</option>
+                    <option value="high">Rp 100.000+</option>
+                </select>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Rating Minimum</label>
+                <select class="form-select" id="ratingFilter">
+                    <option value="">Semua</option>
+                    <option value="4.5">4.5+ ⭐</option>
+                    <option value="4.0">4.0+ ⭐</option>
+                    <option value="3.5">3.5+ ⭐</option>
+                </select>
+            </div>
+            
+            <button class="btn btn-primary w-100" onclick="applyFilters()">Terapkan Filter</button>
+            
+            <h6 class="fw-bold mt-4 mb-3">Hasil Pencarian</h6>
+            <div class="row g-3" id="searchResults">
+                <!-- Search results will be generated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Orders Page -->
+    <div id="orders" class="page">
+        <div class="container mt-4">
+            <h5 class="fw-bold mb-4">Pesanan Saya</h5>
+            
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="mb-0">Order #12345</h6>
+                        <span class="badge bg-success">Dalam Proses</span>
+                    </div>
+                    
+                    <div class="order-status">
+                        <div class="step completed">
+                            <div class="icon"><i class="bi bi-check-circle-fill"></i></div>
+                            <small>Konfirmasi</small>
+                        </div>
+                        <div class="step completed">
+                            <div class="icon"><i class="bi bi-clock-fill"></i></div>
+                            <small>Diproses</small>
+                        </div>
+                        <div class="step">
+                            <div class="icon"><i class="bi bi-truck"></i></div>
+                            <small>Dikirim</small>
+                        </div>
+                        <div class="step">
+                            <div class="icon"><i class="bi bi-check-circle"></i></div>
+                            <small>Selesai</small>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    <p class="mb-1"><strong>Restoran Italiano</strong></p>
+                    <p class="text-muted mb-1">2x Pasta Carbonara</p>
+                    <p class="mb-0"><strong>Total: Rp 180.000</strong></p>
+                </div>
+            </div>
+            
+            <h6 class="fw-bold mt-4 mb-3">Riwayat Pesanan</h6>
+            <div id="orderHistory">
+                <!-- Order history will be generated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Page -->
+    <div id="profile" class="page">
+        <div class="container mt-4">
+            <div class="text-center mb-4">
+                <div class="profile-upload d-inline-block">
+                    <img src="https://ui-avatars.com/api/?name=Hari+Artanti&size=120&background=FF6B6B&color=fff" 
+                         alt="Profile" class="profile-avatar" id="profileAvatar">
+                    <div class="camera-icon" onclick="document.getElementById('profileImageInput').click()">
+                        <i class="bi bi-camera-fill"></i>
+                    </div>
+                    <input type="file" id="profileImageInput" accept="image/*" style="display: none;" onchange="changeProfilePicture(event)">
+                </div>
+                <h5 class="mt-3 mb-1">Hari Artanti</h5>
+                <p class="text-muted mb-0">Bisnis Digital</p>
+                <p class="text-muted">Universitas Sugeng Hartono</p>
+            </div>
+            
+            <div class="loyalty-card">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <div class="d-flex align-items-center mb-2">
+                            <span style="font-size: 2rem; margin-right: 10px;">💎</span>
+                            <h6 class="mb-0">Program Loyalitas</h6>
+                        </div>
+                        <h3 class="mb-1">2,450 Poin</h3>
+                        <p class="mb-0 small">550 poin lagi untuk voucher Rp 50.000</p>
+                    </div>
+                    <div style="font-size: 4rem; opacity: 0.2;">🏆</div>
+                </div>
+                <div class="progress mt-3" style="height: 8px; background: rgba(255,255,255,0.3);">
+                    <div class="progress-bar" style="width: 80%; background: white;"></div>
+                </div>
+            </div>
+            
+            <div class="list-group list-group-flush">
+                <a href="#" class="list-group-item list-group-item-action d-flex align-items-center" onclick="showEditProfile()">
+                    <div class="me-3" style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white;">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <div class="fw-bold">Edit Profil</div>
+                        <small class="text-muted">Kelola informasi pribadi Anda</small>
+                    </div>
+                    <i class="bi bi-chevron-right text-muted"></i>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action d-flex align-items-center" onclick="showFavorites()">
+                    <div class="me-3" style="width: 40px; height: 40px; background: linear-gradient(135deg, #FF6B6B, #FFD93D); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white;">
+                        <i class="bi bi-heart-fill"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <div class="fw-bold">Favorit Saya</div>
+                        <small class="text-muted">Restoran dan menu favorit</small>
+                    </div>
+                    <i class="bi bi-chevron-right text-muted"></i>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action d-flex align-items-center" onclick="showTransactionHistory()">
+                    <div class="me-3" style="width: 40px; height: 40px; background: linear-gradient(135deg, #FFD93D, #FF6B6B); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white;">
+                        <i class="bi bi-clock-history"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <div class="fw-bold">Riwayat Transaksi</div>
+                        <small class="text-muted">Lihat semua pesanan Anda</small>
+                    </div>
+                    <i class="bi bi-chevron-right text-muted"></i>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action d-flex align-items-center" onclick="showNotificationSettings()">
+                    <div class="me-3" style="width: 40px; height: 40px; background: linear-gradient(135deg, #6B8EFF, #FFD93D); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white;">
+                        <i class="bi bi-bell-fill"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <div class="fw-bold">Notifikasi</div>
+                        <small class="text-muted">Atur preferensi notifikasi</small>
+                    </div>
+                    <i class="bi bi-chevron-right text-muted"></i>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action d-flex align-items-center" onclick="showChatSupport()">
+                    <div class="me-3" style="width: 40px; height: 40px; background: linear-gradient(135deg, #4CAF50, #8BC34A); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white;">
+                        <i class="bi bi-chat-dots-fill"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <div class="fw-bold">Chat Support</div>
+                        <small class="text-muted">Hubungi layanan pelanggan</small>
+                    </div>
+                    <i class="bi bi-chevron-right text-muted"></i>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action d-flex align-items-center" onclick="alert('Logout berhasil!')">
+                    <div class="me-3" style="width: 40px; height: 40px; background: linear-gradient(135deg, #757575, #BDBDBD); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white;">
+                        <i class="bi bi-box-arrow-right"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <div class="fw-bold">Keluar</div>
+                        <small class="text-muted">Logout dari akun Anda</small>
+                    </div>
+                    <i class="bi bi-chevron-right text-muted"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Page -->
+    <div id="cart" class="page">
+        <div class="container mt-4">
+            <h5 class="fw-bold mb-4">Keranjang Belanja</h5>
+            <div id="cartItems">
+                <!-- Cart items will be generated by JavaScript -->
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h6 class="mb-3">Ringkasan Pembayaran</h6>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Subtotal</span>
+                        <span id="subtotal">Rp 0</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Pajak (10%)</span>
+                        <span id="tax">Rp 0</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Biaya Layanan</span>
+                        <span>Rp 5.000</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between fw-bold">
+                        <span>Total</span>
+                        <span id="total" style="color: var(--primary);">Rp 0</span>
+                    </div>
+                    <button class="btn btn-primary w-100 mt-3" onclick="showCheckout()">
+                        Lanjut ke Pembayaran
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <ul class="nav justify-content-around">
+            <li class="nav-item">
+                <a class="nav-link active" href="#" onclick="showPage('home')">
+                    <i class="bi bi-house-door-fill"></i>
+                    <span>Beranda</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#" onclick="showPage('search')">
+                    <i class="bi bi-search"></i>
+                    <span>Cari</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#" onclick="showPage('orders')">
+                    <i class="bi bi-receipt"></i>
+                    <span>Pesanan</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#" onclick="showPage('profile')">
+                    <i class="bi bi-person-fill"></i>
+                    <span>Akun</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Menu Detail Modal -->
+    <div class="modal fade" id="menuModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img id="modalMenuImage" src="" class="w-100 rounded mb-3" style="height: 200px; object-fit: cover;">
+                    <h5 id="modalMenuName"></h5>
+                    <p class="text-muted" id="modalMenuDesc"></p>
+                    <h6 class="text-primary fw-bold" id="modalMenuPrice"></h6>
+                    
+                    <div class="customization-option">
+                        <label class="form-label fw-bold">Level Pedas</label>
+                        <select class="form-select" id="spicyLevel">
+                            <option>Tidak Pedas</option>
+                            <option>Sedikit Pedas</option>
+                            <option>Pedas</option>
+                            <option>Sangat Pedas</option>
+                        </select>
+                    </div>
+                    
+                    <div class="customization-option">
+                        <label class="form-label fw-bold">Catatan Tambahan</label>
+                        <textarea class="form-control" id="orderNotes" rows="2" placeholder="Contoh: Tanpa bawang"></textarea>
+                    </div>
+                    
+                    <div class="d-flex align-items-center justify-content-between mt-4">
+                        <div class="btn-group">
+                            <button class="btn btn-outline-secondary" onclick="decreaseQty()">-</button>
+                            <button class="btn btn-outline-secondary" id="quantity">1</button>
+                            <button class="btn btn-outline-secondary" onclick="increaseQty()">+</button>
+                        </div>
+                        <button class="btn btn-primary" onclick="addToCart()">
+                            <i class="bi bi-cart-plus me-2"></i>Tambah ke Keranjang
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Checkout</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6 class="fw-bold mb-3">Alamat Pengiriman</h6>
+                    <textarea class="form-control mb-3" rows="3" placeholder="Masukkan alamat lengkap..."></textarea>
+                    
+                    <h6 class="fw-bold mb-3">Metode Pembayaran</h6>
+                    <div class="payment-option" onclick="selectPayment(this, 'qris')">
+                        <div class="d-flex align-items-center">
+                            <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                                <i class="bi bi-qr-code" style="font-size: 1.5rem; color: white;"></i>
+                            </div>
+                            <div>
+                                <strong>QRIS</strong>
+                                <p class="mb-0 small text-muted">Scan & Pay - Semua Bank & E-wallet</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="payment-option" onclick="selectPayment(this, 'ewallet')">
+                        <div class="d-flex align-items-center">
+                            <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #f093fb, #f5576c); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                                <i class="bi bi-wallet2" style="font-size: 1.5rem; color: white;"></i>
+                            </div>
+                            <div>
+                                <strong>E-Wallet</strong>
+                                <p class="mb-0 small text-muted">Dana, GoPay, OVO, ShopeePay</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="payment-option" onclick="selectPayment(this, 'bank')">
+                        <div class="d-flex align-items-center">
+                            <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #4facfe, #00f2fe); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                                <i class="bi bi-bank" style="font-size: 1.5rem; color: white;"></i>
+                            </div>
+                            <div>
+                                <strong>Transfer Bank</strong>
+                                <p class="mb-0 small text-muted">BCA, Mandiri, BNI, BRI</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary w-100" onclick="processPayment()">
+                        Bayar Sekarang
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sample Data
+        const restaurants = [
+            {
+                id: 1,
+                name: "Restoran Italiano",
+                category: "italian",
+                image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400",
+                rating: 4.8,
+                price: "high",
+                menu: [
+                    { name: "Pasta Carbonara", price: 85000, desc: "Pasta dengan saus krim, telur, keju parmesan, dan daging bacon", allergen: "Gluten, Susu, Telur" },
+                    { name: "Pizza Margherita", price: 95000, desc: "Pizza klasik dengan saus tomat, mozzarella, dan basil segar", allergen: "Gluten, Susu" }
+                ]
+            },
+            {
+                id: 2,
+                name: "Warung Nusantara",
+                category: "indonesian",
+                image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400",
+                rating: 4.6,
+                price: "medium",
+                menu: [
+                    { name: "Nasi Goreng Spesial", price: 35000, desc: "Nasi goreng dengan telur, ayam, udang, dan kerupuk", allergen: "Telur, Seafood" },
+                    { name: "Rendang Sapi", price: 45000, desc: "Daging sapi yang dimasak dengan santan dan rempah-rempah", allergen: "Susu" }
+                ]
+            },
+            {
+                id: 3,
+                name: "Sushi House",
+                category: "japanese",
+                image: "https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=400",
+                rating: 4.7,
+                price: "high",
+                menu: [
+                    { name: "Salmon Sashimi", price: 120000, desc: "Potongan salmon segar premium", allergen: "Ikan" },
+                    { name: "California Roll", price: 65000, desc: "Sushi roll dengan kepiting imitasi, alpukat, dan mentimun", allergen: "Seafood, Gluten" }
+                ]
+            },
+            {
+                id: 4,
+                name: "Burger Station",
+                category: "fast-food",
+                image: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=400",
+                rating: 4.5,
+                price: "low",
+                menu: [
+                    { name: "Cheese Burger", price: 45000, desc: "Burger dengan daging sapi, keju cheddar, selada, dan tomat", allergen: "Gluten, Susu" },
+                    { name: "Chicken Burger", price: 40000, desc: "Burger dengan ayam crispy dan saus spesial", allergen: "Gluten" }
+                ]
+            }
+        ];
+
+        let cart = [];
+        let currentMenu = null;
+        let quantity = 1;
+        let selectedPayment = null;
+
+        // Initialize App
+        function initApp() {
+            renderRestaurants();
+            loadCartFromStorage();
+            registerServiceWorker();
+            createManifest();
+        }
+
+        // Page Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            
+            document.querySelectorAll('.bottom-nav .nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.closest('.nav-link').classList.add('active');
+        }
+
+        // Render Restaurants
+        function renderRestaurants(filter = 'all') {
+            const container = document.getElementById('restaurantList');
+            const filtered = filter === 'all' ? restaurants : restaurants.filter(r => r.category === filter);
+            
+            container.innerHTML = filtered.map(restaurant => `
+                <div class="col-12 col-md-6 restaurant-card" data-category="${restaurant.category}">
+                    <div class="card" onclick="showRestaurantMenu(${restaurant.id})">
+                        <img src="${restaurant.image}" class="card-img-top" alt="${restaurant.name}">
+                        <div class="card-body">
+                            <h6 class="card-title mb-2">${restaurant.name}</h6>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge-rating">⭐ ${restaurant.rating}</span>
+                                <small class="text-muted">${getPriceRange(restaurant.price)}</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getPriceRange(price) {
+            if (price === 'low') return 'Rp 0 - 50k';
+            if (price === 'medium') return 'Rp 50k - 100k';
+            return 'Rp 100k+';
+        }
+
+        // Filter Category
+        function filterCategory(element, category) {
+            document.querySelectorAll('.filter-chip').forEach(chip => {
+                chip.classList.remove('active');
+            });
+            element.classList.add('active');
+            renderRestaurants(category);
+        }
+
+        // Show Restaurant Menu
+        function showRestaurantMenu(restaurantId) {
+            const restaurant = restaurants.find(r => r.id === restaurantId);
+            if (restaurant && restaurant.menu.length > 0) {
+                currentMenu = restaurant.menu[0];
+                currentMenu.restaurantName = restaurant.name;
+                showMenuDetail(currentMenu);
+            }
+        }
+
+        // Show Menu Detail
+        function showMenuDetail(menu) {
+            currentMenu = menu;
+            quantity = 1;
+            document.getElementById('modalMenuImage').src = menu.image || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400';
+            document.getElementById('modalMenuName').textContent = menu.name;
+            document.getElementById('modalMenuDesc').textContent = menu.desc + ` | Alergen: ${menu.allergen}`;
+            document.getElementById('modalMenuPrice').textContent = 'Rp ' + menu.price.toLocaleString('id-ID');
+            document.getElementById('quantity').textContent = quantity;
+            
+            const modal = new bootstrap.Modal(document.getElementById('menuModal'));
+            modal.show();
+        }
+
+        // Quantity Controls
+        function increaseQty() {
+            quantity++;
+            document.getElementById('quantity').textContent = quantity;
+        }
+
+        function decreaseQty() {
+            if (quantity > 1) {
+                quantity--;
+                document.getElementById('quantity').textContent = quantity;
+            }
+        }
+
+        // Add to Cart
+        function addToCart() {
+            const spicyLevel = document.getElementById('spicyLevel').value;
+            const notes = document.getElementById('orderNotes').value;
+            
+            const cartItem = {
+                id: Date.now(),
+                name: currentMenu.name,
+                price: currentMenu.price,
+                quantity: quantity,
+                spicyLevel: spicyLevel,
+                notes: notes,
+                restaurantName: currentMenu.restaurantName
+            };
+            
+            cart.push(cartItem);
+            saveCartToStorage();
+            updateCartUI();
+            
+            bootstrap.Modal.getInstance(document.getElementById('menuModal')).hide();
+            
+            alert('✅ Menu berhasil ditambahkan ke keranjang!');
+        }
+
+        // Update Cart UI
+        function updateCartUI() {
+            document.getElementById('cart-count').textContent = cart.length;
+            
+            const cartContainer = document.getElementById('cartItems');
+            if (cart.length === 0) {
+                cartContainer.innerHTML = `
+                    <div class="text-center py-5">
+                        <i class="bi bi-cart-x" style="font-size: 4rem; color: var(--bg-light);"></i>
+                        <p class="mt-3 text-muted">Keranjang Anda masih kosong</p>
+                    </div>
+                `;
+            } else {
+                cartContainer.innerHTML = cart.map(item => `
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h6 class="mb-1">${item.name}</h6>
+                                    <small class="text-muted">${item.restaurantName}</small>
+                                    <p class="mb-0 small text-muted">Level: ${item.spicyLevel}</p>
+                                    ${item.notes ? `<p class="mb-0 small text-muted">Catatan: ${item.notes}</p>` : ''}
+                                </div>
+                                <button class="btn btn-sm btn-outline-danger" onclick="removeFromCart(${item.id})">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <span class="text-primary fw-bold">Rp ${(item.price * item.quantity).toLocaleString('id-ID')}</span>
+                                <small>Qty: ${item.quantity}</small>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            calculateTotal();
+        }
+
+        // Calculate Total
+        function calculateTotal() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const tax = subtotal * 0.1;
+            const serviceFee = 5000;
+            const total = subtotal + tax + serviceFee;
+            
+            document.getElementById('subtotal').textContent = 'Rp ' + subtotal.toLocaleString('id-ID');
+            document.getElementById('tax').textContent = 'Rp ' + tax.toLocaleString('id-ID');
+            document.getElementById('total').textContent = 'Rp ' + total.toLocaleString('id-ID');
+        }
+
+        // Remove from Cart
+        function removeFromCart(itemId) {
+            cart = cart.filter(item => item.id !== itemId);
+            saveCartToStorage();
+            updateCartUI();
+        }
+
+        // Storage Functions
+        function saveCartToStorage() {
+            try {
+                const cartData = JSON.stringify(cart);
+                // Using in-memory storage only (no localStorage in Claude artifacts)
+                window.cartData = cartData;
+            } catch (e) {
+                console.log('Cart saved in memory');
+            }
+        }
+
+        function loadCartFromStorage() {
+            try {
+                if (window.cartData) {
+                    cart = JSON.parse(window.cartData);
+                    updateCartUI();
+                }
+            } catch (e) {
+                cart = [];
+            }
+        }
+
+        // Checkout
+        function showCheckout() {
+            if (cart.length === 0) {
+                alert('Keranjang Anda masih kosong!');
+                return;
+            }
+            const modal = new bootstrap.Modal(document.getElementById('checkoutModal'));
+            modal.show();
+        }
+
+        // Payment Selection
+        function selectPayment(element, method) {
+            document.querySelectorAll('.payment-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            selectedPayment = method;
+        }
+
+        // Process Payment
+        function processPayment() {
+            if (!selectedPayment) {
+                alert('Silakan pilih metode pembayaran!');
+                return;
+            }
+            
+            alert('✅ Pembayaran berhasil! Pesanan Anda sedang diproses.');
+            cart = [];
+            saveCartToStorage();
+            updateCartUI();
+            bootstrap.Modal.getInstance(document.getElementById('checkoutModal')).hide();
+            showPage('orders');
+        }
+
+        // Profile Functions
+        function changeProfilePicture(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('profileAvatar').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function showEditProfile() {
+            alert('Fitur Edit Profil akan segera hadir!');
+        }
+
+        function showFavorites() {
+            alert('Fitur Favorit akan segera hadir!');
+        }
+
+        function showTransactionHistory() {
+            alert('Fitur Riwayat Transaksi akan segera hadir!');
+        }
+
+        function showNotificationSettings() {
+            alert('Fitur Pengaturan Notifikasi akan segera hadir!');
+        }
+
+        function showChatSupport() {
+            alert('💬 Chat Support akan segera menghubungi Anda!');
+        }
+
+        // Dark Mode
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const icon = document.getElementById('theme-icon');
+            if (document.body.classList.contains('dark-mode')) {
+                icon.classList.remove('bi-moon-fill');
+                icon.classList.add('bi-sun-fill');
+            } else {
+                icon.classList.remove('bi-sun-fill');
+                icon.classList.add('bi-moon-fill');
+            }
+        }
+
+        // Search Function
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            document.querySelectorAll('.restaurant-card').forEach(card => {
+                const restaurantName = card.querySelector('.card-title').textContent.toLowerCase();
+                if (restaurantName.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Apply Filters
+        function applyFilters() {
+            const cuisine = document.getElementById('cuisineFilter').value;
+            const priceRange = document.getElementById('priceFilter').value;
+            const rating = parseFloat(document.getElementById('ratingFilter').value) || 0;
+            
+            let filtered = restaurants;
+            
+            if (cuisine) {
+                filtered = filtered.filter(r => r.category === cuisine);
+            }
+            
+            if (priceRange) {
+                filtered = filtered.filter(r => r.price === priceRange);
+            }
+            
+            if (rating) {
+                filtered = filtered.filter(r => r.rating >= rating);
+            }
+            
+            const searchResults = document.getElementById('searchResults');
+            searchResults.innerHTML = filtered.map(restaurant => `
+                <div class="col-12 col-md-6">
+                    <div class="card" onclick="showRestaurantMenu(${restaurant.id})">
+                        <img src="${restaurant.image}" class="card-img-top" alt="${restaurant.name}">
+                        <div class="card-body">
+                            <h6 class="card-title mb-2">${restaurant.name}</h6>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge-rating">⭐ ${restaurant.rating}</span>
+                                <small class="text-muted">${getPriceRange(restaurant.price)}</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            if (filtered.length === 0) {
+                searchResults.innerHTML = '<div class="col-12 text-center py-5"><p class="text-muted">Tidak ada hasil yang ditemukan</p></div>';
+            }
+        }
+
+        // Service Worker Registration
+        function registerServiceWorker() {
+            if ('serviceWorker' in navigator) {
+                const swCode = `
+                    self.addEventListener('install', (e) => {
+                        e.waitUntil(
+                            caches.open('lumiere-v1').then((cache) => {
+                                return cache.addAll(['/']);
+                            })
+                        );
+                    });
+                    
+                    self.addEventListener('fetch', (e) => {
+                        e.respondWith(
+                            caches.match(e.request).then((response) => {
+                                return response || fetch(e.request);
+                            })
+                        );
+                    });
+                `;
+                
+                const blob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(blob);
+                
+                navigator.serviceWorker.register(swUrl).then(() => {
+                    console.log('✅ Service Worker registered');
+                }).catch((err) => {
+                    console.log('Service Worker registration failed:', err);
+                });
+            }
+        }
+
+        // Create Manifest
+        function createManifest() {
+            const manifest = {
+                name: "Lumière - Food Ordering App",
+                short_name: "Lumière",
+                description: "Platform pemesanan makanan online yang mudah dan cepat",
+                start_url: "/",
+                display: "standalone",
+                background_color: "#FFFFFF",
+                theme_color: "#FF6B6B",
+                icons: [
+                    {
+                        src: "https://ui-avatars.com/api/?name=L&size=192&background=FF6B6B&color=fff",
+                        sizes: "192x192",
+                        type: "image/png"
+                    },
+                    {
+                        src: "https://ui-avatars.com/api/?name=L&size=512&background=FF6B6B&color=fff",
+                        sizes: "512x512",
+                        type: "image/png"
+                    }
+                ]
+            };
+            
+            const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+            const manifestURL = URL.createObjectURL(manifestBlob);
+            document.getElementById('manifest-placeholder').setAttribute('href', manifestURL);
+        }
+
+        // Initialize on load
+        window.addEventListener('load', initApp);
+    </script>
+</body>
+</html>
